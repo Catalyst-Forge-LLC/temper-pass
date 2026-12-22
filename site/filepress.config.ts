@@ -10,10 +10,9 @@ export default defineFilepressConfig({
 	url: 'https://temperpass.dev',
 	author: 'Catalyst Forge LLC',
 	homePage: 'home',
-	logo: '/logo.png',
-	ogImage: '/logo.png',
+	logo: null,
+	ogImage: '/og.png',
 	nav: [
-		{ label: 'Home', href: '/' },
 		{ label: 'Passes', href: '/passes' },
 		{ label: 'Get started', href: '/install' },
 		{ label: 'Posts', href: '/posts' },

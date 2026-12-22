@@ -4,8 +4,39 @@ description: "Four skills help your agent clarify consequential assumptions, cha
 order: 0
 ---
 
-<section class="value-hero" aria-label="TemperPass overview"><div class="value-intro"><div class="value-headline"><p class="value-kind">Four decision-review skills for your AI agent</p><h1 class="hero-phrased"><span class="hero-phrase">Surface assumptions</span> <span class="hero-phrase">before they become expensive.</span></h1></div><div class="value-pitch"><p class="value-lede">Four skills help your agent clarify consequential assumptions, challenge a plan, hold scope, or compare alternatives. Choose the pass that fits the decision so the next step follows an explicit constraint or tradeoff.</p><div class="cta-row"><a class="cta cta-primary" href="/install">Install TemperPass</a><a class="cta cta-secondary" href="#what-changes-for-you">See the question that changes the plan</a></div><p class="value-limit">These are instructions for your agent, not a permission check. Host permissions still govern execution.</p></div></div>
-<figure class="value-proof worked-example" id="what-changes-for-you" tabindex="-1">
+<section class="stage" data-scene="continue" aria-label="TemperPass overview">
+<div class="seesaw">
+<div class="beam">
+<h1>Surface assumptions before they become expensive.</h1>
+<img class="ball" src="/art/ball.webp" alt="" width="250" height="250">
+<img class="steel" src="/art/beam.webp" alt="" width="1952" height="58">
+<p class="end left">Writes can pause</p>
+<p class="end right">Writes must continue</p>
+</div>
+<img class="base" src="/art/base.webp" alt="" width="376" height="469">
+</div>
+<div class="below">
+<div class="ask">
+<p class="request">You ask: “Advise on moving production Postgres next week.”</p>
+<h2>Can the app pause writes during cutover?</h2>
+<div class="answers" role="group" aria-label="Your answer">
+<button type="button" data-set="pause" aria-pressed="false">Yes</button>
+<button type="button" data-set="continue" aria-pressed="true">No, keep writing</button>
+</div>
+<div class="plan" aria-live="polite">
+<p data-when="continue">Investigate a continuous replication and cutover approach. Revisit next week’s date.</p>
+<p data-when="pause" hidden>Rehearse a paused-write cutover and check it fits that window.</p>
+</div>
+</div>
+<div class="pitch">
+<p>Four skills help your agent clarify consequential assumptions, challenge a plan, hold scope, or compare alternatives. Choose the pass that fits the decision.</p>
+<a class="cta" href="/install">Install TemperPass</a>
+<p class="note">These are instructions for your agent, not a permission check. The migration is a fictional exercise.</p>
+</div>
+</div>
+</section>
+
+<figure class="worked-example" id="what-changes-for-you" tabindex="-1">
 <figcaption>Ask the question that changes the migration plan</figcaption>
 <p class="example-context">Fictional planning exercise for desk-stamp. No production action is requested. This illustrates clarify-first; it is not an operational migration plan.</p>
 <section class="example-step" aria-labelledby="example-step-1">
@@ -22,7 +53,7 @@ order: 0
 </section>
 <p class="value-note">A cheap request such as “Add a blank line in the README” should receive a normal answer, without an assumptions preamble. Host permissions still govern any later execution.</p>
 <p class="example-links"><a href="/clarify-first">Read the clarify-first protocol</a></p>
-</figure></section>
+</figure>
 
 ## Four passes. Three you call. One the host may match.
 
@@ -89,3 +120,5 @@ TemperPass started as one Saturday morning after [an X post by Vox](https://x.co
 Lives next to ForgeTrail and Smell Check. Closest cousin is Smell Check: a rule set you point an agent at.
 
 Built by [Catalyst Forge LLC](https://www.catalystforge.com). MIT.
+
+<script src="/scene.js" defer></script>
