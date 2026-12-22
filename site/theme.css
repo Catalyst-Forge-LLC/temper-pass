@@ -211,7 +211,7 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .stage .answers button:focus-visible, .stage .below .cta:focus-visible { outline-color: #ffd27a; }
 .stage .plan { min-height: 5.25rem; font-size: 1.3125rem; font-weight: 500; line-height: 1.38; }
 .stage .pitch { flex: 1 1 22rem; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.4rem; font-size: 1.25rem; line-height: 1.5; }
-@media (max-width: 62rem) { .stage { min-height: 0; } .stage .base { display: none; } .stage .below { padding-top: 5.5rem; } }
+@media (max-width: 74.99rem) { .stage { min-height: 0; } .stage .base { display: none; } .stage .below { padding-top: 5.5rem; } }
 
 /* Wide screens: the header sits on the opening scene, so its material runs to the top edge. */
 @media (min-width: 75rem) {
