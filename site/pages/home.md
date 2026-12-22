@@ -4,34 +4,56 @@ description: "Four skills help your agent clarify consequential assumptions, cha
 order: 0
 ---
 
-<section class="stage" data-scene="continue" aria-label="TemperPass overview">
+<section class="stage" data-demo="case=kitchen view=continue" data-view="continue" aria-label="TemperPass overview">
 <div class="seesaw">
 <div class="beam">
 <h1>Surface assumptions before they become expensive.</h1>
 <img class="ball" src="/art/ball.webp" alt="" width="250" height="250">
 <img class="steel" src="/art/beam.webp" alt="" width="1952" height="58">
-<p class="end left">Writes can pause</p>
-<p class="end right">Writes must continue</p>
+<p class="end left" data-show="case=kitchen">Kitchen can close</p>
+<p class="end right" data-show="case=kitchen">Kitchen stays open</p>
+<p class="end left" data-show="case=party" hidden>Stairs are fine</p>
+<p class="end right" data-show="case=party" hidden>No stairs</p>
+<p class="end left" data-show="case=database" hidden>Writes can pause</p>
+<p class="end right" data-show="case=database" hidden>Writes must continue</p>
 </div>
 <img class="base" src="/art/base.webp" alt="" width="376" height="469">
 </div>
 <div class="below">
 <div class="ask">
+<label class="picker">You’re planning <select data-pick="case"><option value="kitchen">A kitchen remodel</option><option value="party">A birthday party</option><option value="database">A database move</option></select></label>
+<div class="case" data-show="case=kitchen">
+<p class="request">You ask: “Plan our kitchen remodel for March.”</p>
+<h2>Can you live without a kitchen for six weeks?</h2>
+<div class="switch" role="group" aria-label="Your answer"><button type="button" data-set="view=pause" aria-pressed="false">Yes</button><button type="button" data-set="view=continue" aria-pressed="true">No, we cook every day</button></div>
+<div class="plan" aria-live="polite">
+<p data-show="view=continue">Split it into stages, keep the sink and stove working, and expect a later finish.</p>
+<p data-show="view=pause" hidden>Do it all at once. Book one crew and set up a corner with a microwave and kettle.</p>
+</div>
+</div>
+<div class="case" data-show="case=party" hidden>
+<p class="request">You ask: “Find a hall for Mom’s 70th, fifty people.”</p>
+<h2>Can every guest manage stairs?</h2>
+<div class="switch" role="group" aria-label="Your answer"><button type="button" data-set="view=pause" aria-pressed="false">Yes</button><button type="button" data-set="view=continue" aria-pressed="true">No, two can’t</button></div>
+<div class="plan" aria-live="polite">
+<p data-show="view=continue">Rule out the upstairs hall. Start with ground-floor rooms and check the parking.</p>
+<p data-show="view=pause" hidden>Both halls work. Compare price and parking.</p>
+</div>
+</div>
+<div class="case" data-show="case=database" hidden>
 <p class="request">You ask: “Advise on moving production Postgres next week.”</p>
 <h2>Can the app pause writes during cutover?</h2>
-<div class="answers" role="group" aria-label="Your answer">
-<button type="button" data-set="pause" aria-pressed="false">Yes</button>
-<button type="button" data-set="continue" aria-pressed="true">No, keep writing</button>
-</div>
+<div class="switch" role="group" aria-label="Your answer"><button type="button" data-set="view=pause" aria-pressed="false">Yes</button><button type="button" data-set="view=continue" aria-pressed="true">No, keep writing</button></div>
 <div class="plan" aria-live="polite">
-<p data-when="continue">Investigate a continuous replication and cutover approach. Revisit next week’s date.</p>
-<p data-when="pause" hidden>Rehearse a paused-write cutover and check it fits that window.</p>
+<p data-show="view=continue">Investigate a continuous replication and cutover approach. Revisit next week’s date.</p>
+<p data-show="view=pause" hidden>Rehearse a paused-write cutover and check it fits that window.</p>
+</div>
 </div>
 </div>
 <div class="pitch">
 <p>Four skills help your agent clarify consequential assumptions, challenge a plan, hold scope, or compare alternatives. Choose the pass that fits the decision.</p>
 <a class="cta" href="/install">Install TemperPass</a>
-<p class="note">These are instructions for your agent, not a permission check. The migration is a fictional exercise.</p>
+<p class="note">These are instructions for your agent, not a permission check. The plans here are fictional.</p>
 </div>
 </div>
 </section>
@@ -119,6 +141,6 @@ TemperPass started as one Saturday morning after [an X post by Vox](https://x.co
 
 Lives next to ForgeTrail and Smell Check. Closest cousin is Smell Check: a rule set you point an agent at.
 
-Built by [Catalyst Forge LLC](https://www.catalystforge.com). MIT.
+Built by [Catalyst Forge LLC](https://catalystforge.com/tools/). MIT.
 
-<script src="/scene.js" defer></script>
+<script src="/demo.js" defer></script>

@@ -183,35 +183,77 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .prose .comparison-scroll { overflow-x: auto; }
 @media (max-width: 48rem) { .prose > table { display: block; overflow-x: auto; } }
 
+/* Demo controls. A picker chooses the example and a switch changes its state. Both sit on the
+ * demo they control, and neither is shaped like the main button. */
+.stage .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.stage .picker { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.0625rem; font-weight: 600; }
+.stage .picker select {
+	min-height: 48px; max-width: 100%; padding: 0 2.5rem 0 0.9rem; border: 2px solid currentColor; border-radius: var(--cta-radius, 6px);
+	background: transparent linear-gradient(45deg, transparent 50%, currentColor 50% 60%, transparent 60%) no-repeat right 1.25rem center / 0.5rem 0.4rem;
+	background-image: linear-gradient(45deg, transparent 50%, currentColor 0), linear-gradient(-45deg, transparent 50%, currentColor 0);
+	background-position: right 1.4rem top 53%, right 1rem top 53%; background-size: 0.42rem 0.42rem; background-repeat: no-repeat;
+	color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.stage .picker option { background: #fff; color: #111; }
+.stage .switch { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: calc(var(--cta-radius, 6px) + 4px); background: var(--switch, rgba(0, 0, 0, 0.24)); }
+.stage .switch button { min-height: 44px; padding: 0.3rem 1.1rem; border: 0; border-radius: var(--cta-radius, 6px); background: transparent; color: var(--switch-ink, inherit); font-size: 1.0625rem; font-weight: 600; line-height: 1.15; }
+.stage .switch button[aria-pressed='true'] { background: var(--switch-on, #fff); color: var(--switch-on-ink, #111); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+
+/* xFacts labels keep the width of a label. */
+.home-with-rail:has(.stage) > .xfacts-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem)) !important; }
+
+/* Phones: one row of navigation, tables that keep readable columns, labels you swipe through. */
+@media (max-width: 40rem) {
+	.site-header .wrap { padding-block: 0.8rem 0.5rem; }
+	.site-nav { gap: 0 1.1rem; font-size: 1rem; }
+	.site-nav .nav-github .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.site-nav .nav-github { min-width: 32px; justify-content: flex-start; }
+	.site-footer .wrap, .site-footer .footer-end { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+	.site-footer :is(.footer-links, .footer-collections) { flex-wrap: wrap; gap: 0 1.25rem; justify-content: flex-start; }
+	.stage .demo-bar { align-items: stretch; }
+	.stage .demo-bar > * { flex: 1 1 100%; }
+	.stage .picker select { flex: 1; min-width: 0; }
+	.stage .switch { width: 100%; }
+	.prose pre, .prose pre code { font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+	.prose pre { padding: 1rem; tab-size: 2; }
+	.prose :is(th, td) { padding-right: 1rem; }
+	.prose table:has(tr > :nth-child(4)) { display: block; overflow-x: auto; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td) { min-width: 8.5rem; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td):first-child { min-width: 7rem; }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) { display: flex !important; flex-flow: row nowrap !important; gap: 0.9rem; width: 100% !important; padding: 0 var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gutter); }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) > * { flex: 0 0 min(19rem, 84vw); scroll-snap-align: start; }
+}
+
 /* ---- This site only ---- */
 .site-footer { background: #2b0d66; color: #fff; }
 :is(.page-header, .post-header) h1, .prose > h2, .worked-example > figcaption { font-stretch: 112%; }
 .stage { position: relative; display: flex; flex-direction: column; min-height: 63.75rem; overflow: hidden; }
 .stage .seesaw { position: relative; height: clamp(22rem, 25.6vw, 23.2rem); }
 .stage .beam { position: absolute; left: -20%; top: clamp(16.6rem, 18.4vw, 16.9rem); width: 140%; height: 100rem; background: #2b0d66; transform-origin: 50% 0; transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1); }
-.stage[data-scene='continue'] .beam { transform: rotate(5deg); }
-.stage[data-scene='pause'] .beam { transform: rotate(-5deg); }
+.stage[data-view='continue'] .beam { transform: rotate(5deg); }
+.stage[data-view='pause'] .beam { transform: rotate(-5deg); }
 .stage h1 { position: absolute; bottom: calc(100% + clamp(76px, 6.6vw, 98px)); left: 17.6%; width: 66%; font-size: clamp(2.3rem, 5.7vw, 5.2rem); font-weight: 800; font-stretch: 112%; line-height: 0.92; letter-spacing: -0.035em; text-wrap: balance; }
 .stage .ball { position: absolute; bottom: calc(100% + 13px); width: clamp(64px, 5.8vw, 84px); height: auto; transform: translateX(-50%); transition: left 0.9s cubic-bezier(0.5, 0, 0.3, 1); }
-.stage[data-scene='continue'] .ball { left: 79%; }
-.stage[data-scene='pause'] .ball { left: 21%; }
+.stage[data-view='continue'] .ball { left: 79%; }
+.stage[data-view='pause'] .ball { left: 21%; }
 .stage .steel { position: absolute; left: 0; bottom: calc(100% - 28px); width: 100%; max-width: none; height: 48px; }
 .stage .end { position: absolute; top: 40px; max-width: 24%; font-size: 1.3125rem; font-weight: 600; line-height: 1.25; color: #b9a0ee; }
 .stage .left { left: 17.6%; }
 .stage .right { right: 17.6%; }
-.stage[data-scene='continue'] .right, .stage[data-scene='pause'] .left { color: #ffd27a; }
+.stage[data-view='continue'] .right, .stage[data-view='pause'] .left { color: #ffd27a; }
 .stage .base { position: absolute; left: 50%; top: clamp(16.7rem, 18.55vw, 17.1rem); width: 250px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 18px 18px rgba(10, 0, 34, 0.6)); }
 .stage .below { position: relative; flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.25rem clamp(40px, 21vw, 310px); padding: 6.25rem var(--gutter) 2.75rem; color: #fff; }
 .stage .ask { flex: 1 1 25rem; min-width: 0; display: flex; flex-direction: column; gap: 1.1rem; }
 .stage .ask .request, .stage .note { font-size: 1.125rem; line-height: 1.45; color: #dccbff; }
 .stage .ask h2 { font-family: var(--font-display); font-size: 2.125rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; }
-.stage .answers { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.stage .answers button { flex: 1 1 9rem; min-height: 58px; padding: 0.5rem 1.1rem; border: 3px solid #cdb4ff; border-radius: 4px; background: transparent; color: #fff; font-size: 1.1875rem; font-weight: 700; }
-.stage .answers [aria-pressed='true'] { background: #cdb4ff; color: #1f0a45; }
-.stage .answers button:focus-visible, .stage .below .cta:focus-visible { outline-color: #ffd27a; }
+.stage { --switch: #120430; --switch-on: #ffd27a; --switch-on-ink: #1f0a45; }
+.stage .case { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+.stage .switch button { min-height: 52px; font-size: 1.1875rem; font-weight: 700; }
+.stage .ask .picker { margin-bottom: 0.5rem; }
+.stage :is(.switch button, .picker select, .below .cta):focus-visible { outline-color: #ffd27a; }
 .stage .plan { min-height: 5.25rem; font-size: 1.3125rem; font-weight: 500; line-height: 1.38; }
 .stage .pitch { flex: 1 1 22rem; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.4rem; font-size: 1.25rem; line-height: 1.5; }
-@media (max-width: 74.99rem) { .stage { min-height: 0; } .stage .base { display: none; } .stage .below { padding-top: 5.5rem; } }
+@media (max-width: 74.99rem) { .stage { min-height: 0; background: linear-gradient(var(--stage) 60%, #2b0d66 0) !important; } .stage .base { display: none; } .stage .below { padding-top: 5.5rem; } }
 
 /* Wide screens: the header sits on the opening scene, so its material runs to the top edge. */
 @media (min-width: 75rem) {
@@ -219,3 +261,5 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 	.prose > .stage { padding-top: 5.5rem; }
 }
 @media (min-width: 75rem) { .stage .seesaw { height: 25.6rem; } .stage .beam { top: 19.3rem; } .stage .base { top: 19.5rem; } }
+
+@media (max-width: 40rem) { .stage .beam { left: -40%; width: 180%; } .stage h1 { left: 26%; width: 50%; } .stage .left { left: 26%; } .stage .right { right: 26%; } .stage .ball { bottom: calc(100% + 15px); } .stage[data-view='continue'] .ball { left: 72%; } .stage[data-view='pause'] .ball { left: 28%; } .stage .end { font-size: 1.125rem; } .stage .below { padding-top: 4.75rem; } .stage .pitch { padding-top: 1.75rem; border-top: 2px solid rgba(205, 180, 255, 0.4); } }
